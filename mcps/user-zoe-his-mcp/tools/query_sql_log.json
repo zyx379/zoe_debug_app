@@ -1,0 +1,38 @@
+{
+  "name": "query_sql_log",
+  "description": "查询 SQL 执行日志。支持 traceId 精确查链路，或通过 filterParamet/msgid 在 SQL 日志中检索（如医保 INSERT 含 msgid 反查 traceId）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "traceId": {
+        "type": "string",
+        "description": "Trace ID（与 filterParamet/msgid 二选一或组合使用）"
+      },
+      "sqlId": {
+        "type": "string",
+        "description": "SQL ID / DAO 方法名，如 UserMapper.selectById"
+      },
+      "msgid": {
+        "type": "string",
+        "description": "医保报文 msgid；自动构造 filterParamet.sql={ sqlType, sqlFragment: msgid } 精确检索 INSERT 日志"
+      },
+      "sqlType": {
+        "type": "string",
+        "description": "与 msgid 配合，默认 INSERT（医保交易日志）"
+      },
+      "filterParamet": {
+        "type": "object",
+        "description": "日志平台高级过滤，如 { sql: { sqlType: \"INSERT\", sqlFragment: \"H350602...\" } }"
+      },
+      "pageSize": {
+        "type": "string",
+        "description": "分页大小，默认 20"
+      },
+      "pageNum": {
+        "type": "string",
+        "description": "页码，默认 1"
+      }
+    },
+    "required": []
+  }
+}

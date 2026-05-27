@@ -1,0 +1,24 @@
+{
+  "name": "query_param_log",
+  "description": "查询业务参数日志，获取请求参数、配置项等信息",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "traceId": {
+        "type": "string",
+        "description": "Trace ID"
+      },
+      "serviceName": {
+        "type": "string",
+        "description": "可选的服务名过滤"
+      },
+      "keyword": {
+        "type": "string",
+        "description": "可选的关键词搜索"
+      }
+    },
+    "required": [
+      "traceId"
+    ]
+  }
+}

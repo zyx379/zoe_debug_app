@@ -1,0 +1,20 @@
+{
+  "name": "query_log",
+  "description": "查询 HTTP 错误日志，根据 traceId 获取请求链路中的错误信息",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "traceId": {
+        "type": "string",
+        "description": "Trace ID，用于追踪请求链路"
+      },
+      "serviceName": {
+        "type": "string",
+        "description": "可选的服务名过滤"
+      }
+    },
+    "required": [
+      "traceId"
+    ]
+  }
+}

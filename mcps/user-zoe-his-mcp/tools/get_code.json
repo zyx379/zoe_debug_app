@@ -1,0 +1,53 @@
+{
+  "name": "get_code",
+  "description": "从 GitLab 获取代码。按 serviceName、sqlId、urlPath、Java 包名等多线索匹配仓库（勿臆测仓库命名）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "serviceName": {
+        "type": "string",
+        "description": "日志中的服务名（可能与仓库名不一致，需结合 sqlId 判断）"
+      },
+      "sqlId": {
+        "type": "string",
+        "description": "如 com.zoe.optimus.service.dict.dao.prepay.InpPrepayRecordDao.getUnSettleUnReturnList"
+      },
+      "className": {
+        "type": "string",
+        "description": "Java 全类名，可选；未传时从 sqlId 推断"
+      },
+      "filePath": {
+        "type": "string",
+        "description": "仓库内文件路径，如 src/main/java/.../FooService.java"
+      },
+      "searchPattern": {
+        "type": "string",
+        "description": "在指定文件内搜索关键字（方法名、类名、sqlId 片段）"
+      },
+      "branch": {
+        "type": "string",
+        "description": "Git 分支，默认取仓库 defaultBranch"
+      },
+      "tag": {
+        "type": "string",
+        "description": "发布 tag，可推断分支如 release-1.168.28 -> release-1.168"
+      },
+      "startLine": {
+        "type": "number",
+        "description": "起始行"
+      },
+      "endLine": {
+        "type": "number",
+        "description": "结束行"
+      },
+      "requestUrl": {
+        "type": "string",
+        "description": "HTTP 请求 URL，辅助匹配前端/网关仓库"
+      },
+      "urlPath": {
+        "type": "string",
+        "description": "接口路径，如 /dict/settle/settleManage/getCheckSettleState"
+      }
+    }
+  }
+}

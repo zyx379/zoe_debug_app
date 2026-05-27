@@ -1,0 +1,24 @@
+{
+  "name": "query_rpc_log",
+  "description": "查询 RPC/Feign 调用链日志，定位下游服务调用",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "traceId": {
+        "type": "string",
+        "description": "Trace ID"
+      },
+      "serviceName": {
+        "type": "string",
+        "description": "可选的服务名过滤"
+      },
+      "keyword": {
+        "type": "string",
+        "description": "可选的关键词搜索"
+      }
+    },
+    "required": [
+      "traceId"
+    ]
+  }
+}

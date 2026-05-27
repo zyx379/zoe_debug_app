@@ -1,0 +1,47 @@
+{
+  "name": "query_trace_by_msgid",
+  "description": "医保 msgid 一键全链路：先在 SQL INSERT 日志中定位 traceId，再查 HTTP/SQL/RPC/参数/普通日志",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "msgid": {
+        "type": "string",
+        "description": "医保报文 msgid，如 H35060200042202605241039388855"
+      },
+      "sqlType": {
+        "type": "string",
+        "description": "SQL 日志类型过滤，默认 INSERT"
+      },
+      "serviceName": {
+        "type": "string",
+        "description": "可选服务名过滤"
+      },
+      "keyword": {
+        "type": "string",
+        "description": "可选关键词"
+      },
+      "sqlId": {
+        "type": "string",
+        "description": "全链路 SQL 阶段可选 sqlId 过滤"
+      },
+      "pageSize": {
+        "type": "string",
+        "description": "msgid 定位阶段返回条数，默认 10"
+      },
+      "sqlPageSize": {
+        "type": "string",
+        "description": "全链路 SQL 阶段条数，默认 30"
+      },
+      "logLevel": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "普通日志级别过滤"
+      }
+    },
+    "required": [
+      "msgid"
+    ]
+  }
+}

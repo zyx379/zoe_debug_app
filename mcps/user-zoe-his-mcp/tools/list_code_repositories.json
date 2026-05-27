@@ -1,0 +1,8 @@
+{
+  "name": "list_code_repositories",
+  "description": "列出当前项目(ZOE_PROJECT_CODE)已配置的 GitLab 代码仓库及匹配模式",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

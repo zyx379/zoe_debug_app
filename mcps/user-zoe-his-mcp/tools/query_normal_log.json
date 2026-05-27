@@ -1,0 +1,31 @@
+{
+  "name": "query_normal_log",
+  "description": "查询控制台/普通应用日志",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "traceId": {
+        "type": "string",
+        "description": "Trace ID"
+      },
+      "serviceName": {
+        "type": "string",
+        "description": "可选的服务名过滤"
+      },
+      "keyword": {
+        "type": "string",
+        "description": "可选的关键词搜索"
+      },
+      "logLevel": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "日志级别过滤，如 [\"ERROR\", \"WARN\"]"
+      }
+    },
+    "required": [
+      "traceId"
+    ]
+  }
+}

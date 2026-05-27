@@ -1,0 +1,25 @@
+{
+  "name": "query_business_data",
+  "description": "执行只读 SQL 查询验证业务数据（仅支持 SELECT）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "sql": {
+        "type": "string",
+        "description": "SQL 查询语句（仅 SELECT）"
+      },
+      "description": {
+        "type": "string",
+        "description": "查询目的描述"
+      },
+      "dataSourceId": {
+        "type": "string",
+        "description": "数据源 ID（可选，使用默认配置时可不传）"
+      }
+    },
+    "required": [
+      "sql",
+      "description"
+    ]
+  }
+}

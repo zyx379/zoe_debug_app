@@ -1,0 +1,8 @@
+{
+  "name": "discover_gitlab_projects",
+  "description": "列举项目 GitLab 分组下已有仓库（不确定仓库名时用，需 GITLAB_TOKEN）",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

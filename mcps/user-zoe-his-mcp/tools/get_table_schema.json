@@ -1,0 +1,16 @@
+{
+  "name": "get_table_schema",
+  "description": "查询数据库表结构信息",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "tableNamePattern": {
+        "type": "string",
+        "description": "表名或表名模式，如 PATIENT_INFO 或 PATIENT_%"
+      }
+    },
+    "required": [
+      "tableNamePattern"
+    ]
+  }
+}
